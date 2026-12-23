@@ -1,0 +1,6 @@
+{
+  "name": "Vértice Web Studio",
+  "description": "Agencia de desarrollo web, sistemas a medida, automatización con IA y digitalización empresarial para Argentina y Latinoamérica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

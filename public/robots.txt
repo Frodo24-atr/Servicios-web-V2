@@ -1,0 +1,9 @@
+# Entorno temporal / pre-lanzamiento (sin dominio propio definitivo).
+# Cuando el sitio se publique en el dominio definitivo y VITE_ALLOW_INDEXING="true",
+# reemplazar este archivo por:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://TU-DOMINIO-DEFINITIVO/sitemap.xml
+
+User-agent: *
+Disallow: /

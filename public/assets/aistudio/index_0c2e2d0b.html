@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Page Title & Meta Description -->
+    <title>Vértice Web Studio | Desarrollo Web Profesional & E-Commerce</title>
+    <meta
+      name="description"
+      content="Estudio de desarrollo web a medida: Landing pages de alta conversión, webs multi-página corporativas y tiendas online e-commerce con cotizador en tiempo real."
+    />
+    <meta name="author" content="Vértice Web Studio" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#070709" />
+
+    <!-- Canonical URL Tag for SEO Best Practices -->
+    <link rel="canonical" href="https://verticewebstudio.com/" id="canonical-url" />
+
+    <!-- OpenGraph Metadata (WhatsApp, Facebook, LinkedIn, Discord, Slack) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vértice Web Studio" />
+    <meta property="og:title" content="Vértice Web Studio | Desarrollo Web Profesional & E-Commerce" />
+    <meta
+      property="og:description"
+      content="Soluciones web profesionales de alto impacto: webs básicas de una sola página, portales multi-página corporativos y sistemas de comercio electrónico personalizados. Cotiza tu proyecto en tiempo real."
+    />
+    <meta property="og:url" content="https://verticewebstudio.com/" id="og-url" />
+    <meta property="og:locale" content="es_LA" />
+    <meta property="og:locale:alternate" content="en_US" />
+    
+    <!-- OpenGraph Image Specs for WhatsApp & Social Sharing Previews -->
+    <meta property="og:image" content="/og-image.jpg" id="og-image" />
+    <meta property="og:image:secure_url" content="/og-image.jpg" id="og-image-secure" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vértice Web Studio - Desarrollo Web Profesional, Landing Pages y E-Commerce a Medida" />
+
+    <!-- Twitter / X Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vértice Web Studio | Desarrollo Web Profesional & E-Commerce" />
+    <meta
+      name="twitter:description"
+      content="Desarrollo de sitios web profesionales, plataformas multi-página y sistemas de e-commerce de alto rendimiento. Cotizador interactivo en tiempo real."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" id="twitter-image" />
+    <meta name="twitter:image:alt" content="Vértice Web Studio - Soluciones Digitales a Medida" />
+
+    <!-- Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Dynamic Canonical & OpenGraph Absolute URL Resolution Script -->
+    <script>
+      (function() {
+        try {
+          var origin = window.location.origin;
+          var path = window.location.pathname;
+          var fullUrl = origin + path;
+
+          var canonical = document.getElementById('canonical-url');
+          if (canonical) canonical.setAttribute('href', fullUrl);
+
+          var ogUrl = document.getElementById('og-url');
+          if (ogUrl) ogUrl.setAttribute('content', fullUrl);
+
+          var ogImage = document.getElementById('og-image');
+          if (ogImage && ogImage.getAttribute('content').indexOf('http') !== 0) {
+            ogImage.setAttribute('content', origin + ogImage.getAttribute('content'));
+          }
+
+          var ogImageSecure = document.getElementById('og-image-secure');
+          if (ogImageSecure && ogImageSecure.getAttribute('content').indexOf('http') !== 0) {
+            ogImageSecure.setAttribute('content', origin + ogImageSecure.getAttribute('content'));
+          }
+
+          var twitterImage = document.getElementById('twitter-image');
+          if (twitterImage && twitterImage.getAttribute('content').indexOf('http') !== 0) {
+            twitterImage.setAttribute('content', origin + twitterImage.getAttribute('content'));
+          }
+        } catch (err) {}
+      })();
+    </script>
+
+    <!-- Schema.org JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Vértice Web Studio",
+      "description": "Estudio boutique de desarrollo web. Soluciones digitales a medida: Landing Pages de una página, sitios corporativos multi-página y sistemas de e-commerce personalizados.",
+      "telephone": "+54-11-5097-7425",
+      "priceRange": "$390 - $1840 USD",
+      "currenciesAccepted": "USD, ARS",
+      "paymentAccepted": "Bank Transfer, Stripe, Mercado Pago",
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Worldwide"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios de Desarrollo Web",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Web Básica (Una Página)",
+            "description": "Presencia digital directa, veloz y enfocada en convertir visitantes en contactos.",
+            "price": "390",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Web Multi-Página Corporativa",
+            "description": "Portal empresarial completo para posicionar tu marca con máxima autoridad.",
+            "price": "890",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Sistemas de Comercio Electrónico Personalizados",
+            "description": "Tienda online a medida con catálogo autogestionable y pasarelas de pago integradas.",
+            "price": "1490",
+            "priceCurrency": "USD"
+          }
+        ]
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Vértice Web Studio",
+  "description": "Estudio boutique de desarrollo web. Soluciones digitales a medida: Landing Pages de una página, sitios corporativos multi-página y sistemas de e-commerce personalizados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
