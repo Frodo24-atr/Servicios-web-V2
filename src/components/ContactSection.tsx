@@ -13,13 +13,20 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/ThemeLanguageContext';
 import { siteConfig } from '../config/siteConfig';
-import { ContactFormData, ContactServiceOption } from '../types';
+import {
+  ContactFormData,
+  ContactServiceOption,
+  ContactSpecificServiceOption,
+} from '../types';
 import {
   buildContactSummaryText,
   buildDirectMailtoUrl,
   buildDirectWhatsAppUrl,
   ContactValidationErrors,
   getContactServiceLabel,
+  getSpecificServiceLabel,
+  getSpecificServiceOptionsForArea,
+  reconcileSpecificServiceForArea,
   submitContactInquiry,
   validateContactForm,
 } from '../utils/contactLogic';
@@ -28,8 +35,10 @@ import { NotificationToast } from './NotificationToast';
 
 interface ContactSectionProps {
   prefilledService: ContactServiceOption;
+  prefilledSpecificService?: ContactSpecificServiceOption;
   prefilledBudget: string;
   prefilledMessage: string;
+  hideHeaderTitle?: boolean;
   onClearPrefilledQuote: () => void;
   onEditQuote: () => void;
 }
@@ -38,8 +47,10 @@ type SubmitState = 'idle' | 'submitting' | 'success' | 'error' | 'unconfigured';
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
   prefilledService,
+  prefilledSpecificService = 'unsure',
   prefilledBudget,
   prefilledMessage,
+  hideHeaderTitle = false,
   onClearPrefilledQuote,
   onEditQuote,
 }) => {
@@ -50,10 +61,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     email: '',
     phone: '',
     service: prefilledService,
+    specificService: reconcileSpecificServiceForArea(prefilledService, prefilledSpecificService),
     budget: prefilledBudget,
     message: prefilledMessage,
   });
 
+  const [userEditedMessage, setUserEditedMessage] = useState<boolean>(false);
   const [errors, setErrors] = useState<ContactValidationErrors>({});
   const [submitState, setSubmitState] = useState<SubmitState>('idle');
   const [errorReason, setErrorReason] = useState<string>('');
@@ -62,14 +75,26 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   const copyTimerRef = useRef<number | null>(null);
 
+  // Sincroniza prefills entrantes sin sobreescribir un mensaje redactado manualmente por el usuario.
   useEffect(() => {
-    setFormData((prev) => ({
-      ...prev,
-      service: prefilledService,
-      budget: prefilledBudget || prev.budget,
-      message: prefilledMessage || prev.message,
-    }));
-  }, [prefilledService, prefilledBudget, prefilledMessage]);
+    setFormData((prev) => {
+      const nextArea = prefilledService;
+      const nextSpecific = reconcileSpecificServiceForArea(
+        nextArea,
+        prefilledSpecificService || prev.specificService
+      );
+      return {
+        ...prev,
+        service: nextArea,
+        specificService: nextSpecific,
+        budget: prefilledBudget || prev.budget,
+        message:
+          prefilledMessage && !userEditedMessage
+            ? prefilledMessage
+            : prev.message || prefilledMessage,
+      };
+    });
+  }, [prefilledService, prefilledSpecificService, prefilledBudget, prefilledMessage, userEditedMessage]);
 
   useEffect(() => {
     return () => {
@@ -78,6 +103,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   }, []);
 
   const hasPrefilledQuote = Boolean(prefilledBudget && prefilledMessage);
+  const specificServiceOptions = getSpecificServiceOptionsForArea(formData.service, lang);
+  const resolvedSpecificLabel = getSpecificServiceLabel(formData.specificService, lang);
+
+  const handleAreaChange = (nextArea: ContactServiceOption) => {
+    setFormData((prev) => ({
+      ...prev,
+      service: nextArea,
+      specificService: reconcileSpecificServiceForArea(nextArea, prev.specificService),
+    }));
+  };
 
   const handleClearQuote = () => {
     setFormData((prev) => ({
@@ -85,6 +120,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       budget: '',
       message: prev.message === prefilledMessage ? '' : prev.message,
     }));
+    setUserEditedMessage(false);
     onClearPrefilledQuote();
   };
 
@@ -160,11 +196,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     setSubmitState('idle');
     setErrorReason('');
     setErrors({});
+    setUserEditedMessage(false);
     setFormData({
       name: '',
       email: '',
       phone: '',
       service: 'undecided',
+      specificService: 'unsure',
       budget: '',
       message: '',
     });
@@ -174,23 +212,27 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   return (
     <section
       id="contacto"
-      className="py-20 md:py-28 bg-[#f3f2ee]/65 dark:bg-[#0c0c10]"
+      className={`${
+        hideHeaderTitle ? 'py-12 md:py-16' : 'py-20 md:py-28'
+      } bg-[#f3f2ee]/65 dark:bg-[#0c0c10]`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="max-w-3xl mb-12">
-          <p className="text-xs font-mono text-[#9a6f26] dark:text-[#d4af6a] mb-3">
-            {t('contact_kicker')}
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 dark:text-zinc-50 tracking-tight [text-wrap:balance]">
-            {t('contact_headline')}
-          </h2>
-          <p className="mt-3 text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
-            {t('contact_subhead')}
-          </p>
-        </Reveal>
+        {!hideHeaderTitle && (
+          <Reveal className="max-w-3xl mb-12">
+            <p className="text-xs font-mono text-[#9a6f26] dark:text-[#d4af6a] mb-3">
+              {t('contact_kicker')}
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 dark:text-zinc-50 tracking-tight [text-wrap:balance]">
+              {t('contact_headline')}
+            </h2>
+            <p className="mt-3 text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+              {t('contact_subhead')}
+            </p>
+          </Reveal>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column: Independent Direct Channels */}
+          {/* Left Column: Independent Direct Channels + Live Scope Summary */}
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-xl border border-zinc-200 dark:border-white/[0.09] bg-white dark:bg-[#111115] p-6 sm:p-8 space-y-6">
               <div>
@@ -200,6 +242,30 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
                   {t('contact_channels_desc')}
                 </p>
+              </div>
+
+              {/* Active Selection Context Summary */}
+              <div
+                data-testid="contact-scope-summary"
+                className="rounded-lg border border-zinc-200/90 dark:border-white/[0.08] bg-[#fafaf8] dark:bg-[#0d0d12] p-4 space-y-1.5 text-xs"
+              >
+                <span className="block font-mono text-[11px] text-[#9a6f26] dark:text-[#d4af6a]">
+                  {lang === 'en' ? 'SELECTED INQUIRY SCOPE' : 'ALCANCE SELECCIONADO'}
+                </span>
+                <p className="text-zinc-800 dark:text-zinc-200">
+                  <strong className="text-zinc-950 dark:text-zinc-50">
+                    {lang === 'en' ? 'Area:' : 'Área:'}
+                  </strong>{' '}
+                  {getContactServiceLabel(formData.service, lang)}
+                </p>
+                {resolvedSpecificLabel && (
+                  <p className="text-zinc-700 dark:text-zinc-300">
+                    <strong className="text-zinc-950 dark:text-zinc-50">
+                      {lang === 'en' ? 'Service:' : 'Servicio:'}
+                    </strong>{' '}
+                    {resolvedSpecificLabel}
+                  </p>
+                )}
               </div>
 
               {/* Independent WhatsApp Channel */}
@@ -298,6 +364,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       </strong>{' '}
                       {getContactServiceLabel(formData.service, lang)}
                     </p>
+                    {resolvedSpecificLabel && (
+                      <p>
+                        <strong className="text-zinc-950 dark:text-zinc-100">
+                          {lang === 'en' ? 'Specific service' : 'Servicio específico'}:
+                        </strong>{' '}
+                        {resolvedSpecificLabel}
+                      </p>
+                    )}
                     {formData.budget && (
                       <p>
                         <strong className="text-zinc-950 dark:text-zinc-100">
@@ -520,6 +594,68 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     </div>
                   </div>
 
+                  {/* Dependent Selectors: Area of Interest -> Specific Service */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="contact-service"
+                        className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5"
+                      >
+                        {t('contact_field_service')}
+                      </label>
+                      <select
+                        id="contact-service"
+                        name="service"
+                        value={formData.service}
+                        onChange={(e) =>
+                          handleAreaChange(e.target.value as ContactServiceOption)
+                        }
+                        className="w-full px-3.5 py-2.5 rounded-md border border-zinc-300 dark:border-white/[0.12] bg-[#fafaf8] dark:bg-[#09090b] text-sm text-zinc-950 dark:text-zinc-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af6a] cursor-pointer"
+                      >
+                        <option value="undecided">{t('contact_opt_undecided')}</option>
+                        <option value="web">{t('contact_opt_web')}</option>
+                        <option value="systems">{t('contact_opt_systems')}</option>
+                        <option value="automation">{t('contact_opt_automation')}</option>
+                        <option value="digitalization">{t('contact_opt_digitalization')}</option>
+                        <option value="multiple">
+                          {lang === 'en'
+                            ? 'Multiple areas / Combined project'
+                            : 'Múltiples áreas / Proyecto integral'}
+                        </option>
+                        <option value="other">
+                          {lang === 'en' ? 'Other technology inquiry' : 'Otra consulta tecnológica'}
+                        </option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-specific-service"
+                        className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5"
+                      >
+                        {lang === 'en' ? 'Specific service' : 'Servicio específico'}
+                      </label>
+                      <select
+                        id="contact-specific-service"
+                        name="specificService"
+                        value={formData.specificService ?? 'unsure'}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            specificService: e.target.value as ContactSpecificServiceOption,
+                          })
+                        }
+                        className="w-full px-3.5 py-2.5 rounded-md border border-zinc-300 dark:border-white/[0.12] bg-[#fafaf8] dark:bg-[#09090b] text-sm text-zinc-950 dark:text-zinc-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af6a] cursor-pointer"
+                      >
+                        {specificServiceOptions.map((option) => (
+                          <option key={option.value} value={option.value}>
+                            {option.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
                   {/* Phone & Budget (both optional) */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -570,34 +706,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     </div>
                   </div>
 
-                  {/* Service Area Selector */}
-                  <div>
-                    <label
-                      htmlFor="contact-service"
-                      className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5"
-                    >
-                      {t('contact_field_service')}
-                    </label>
-                    <select
-                      id="contact-service"
-                      name="service"
-                      value={formData.service}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          service: e.target.value as ContactServiceOption,
-                        })
-                      }
-                      className="w-full px-3.5 py-2.5 rounded-md border border-zinc-300 dark:border-white/[0.12] bg-[#fafaf8] dark:bg-[#09090b] text-sm text-zinc-950 dark:text-zinc-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af6a] cursor-pointer"
-                    >
-                      <option value="undecided">{t('contact_opt_undecided')}</option>
-                      <option value="web">{t('contact_opt_web')}</option>
-                      <option value="systems">{t('contact_opt_systems')}</option>
-                      <option value="automation">{t('contact_opt_automation')}</option>
-                      <option value="digitalization">{t('contact_opt_digitalization')}</option>
-                    </select>
-                  </div>
-
                   {/* Project Description */}
                   <div>
                     <label
@@ -613,6 +721,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       rows={4}
                       value={formData.message}
                       onChange={(e) => {
+                        setUserEditedMessage(true);
                         setFormData({ ...formData, message: e.target.value });
                         if (errors.message) setErrors({ ...errors, message: undefined });
                       }}

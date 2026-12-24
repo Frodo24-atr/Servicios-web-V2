@@ -1,18 +1,36 @@
 import React from 'react';
 import { useApp } from '../context/ThemeLanguageContext';
 import { siteConfig } from '../config/siteConfig';
-import { getServiceAreas } from '../data/servicesData';
-import { ServiceAreaId } from '../types';
+import {
+  getCalculatorPath,
+  getCategoryPath,
+  getContactPath,
+  getHomePath,
+  getServiceById,
+  getServicePath,
+  getSolutionsHubPath,
+  SOLUTION_CATEGORIES,
+} from '../data/solutions/index';
+import { ServiceId } from '../types';
+import { AppLink } from './AppLink';
 
 interface FooterProps {
-  onSelectArea: (area: ServiceAreaId) => void;
   onOpenLegal: (tab: 'privacy' | 'terms') => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onSelectArea, onOpenLegal }) => {
+const FEATURED_FOOTER_SERVICES: ServiceId[] = [
+  'landing-pages',
+  'ecommerce',
+  'sistemas-gestion',
+  'crm',
+  'automatizacion-procesos',
+  'mantenimiento-industrial',
+];
+
+export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
   const { lang, t } = useApp();
-  const areas = getServiceAreas(lang);
   const year = new Date().getFullYear();
+  const homePath = getHomePath(lang);
 
   return (
     <footer className="bg-[#fafaf8] dark:bg-[#09090b] border-t border-zinc-200 dark:border-white/[0.08] py-14">
@@ -20,8 +38,8 @@ export const Footer: React.FC<FooterProps> = ({ onSelectArea, onOpenLegal }) => 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-zinc-200 dark:border-white/[0.08]">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-3">
-            <a
-              href="#inicio"
+            <AppLink
+              href={homePath}
               className="inline-flex items-center gap-2.5 text-zinc-950 dark:text-zinc-50 font-bold text-base"
             >
               <span
@@ -43,7 +61,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectArea, onOpenLegal }) => 
                   Web Studio
                 </span>
               </span>
-            </a>
+            </AppLink>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-sm">
               {t('footer_tagline')}
             </p>
@@ -52,71 +70,96 @@ export const Footer: React.FC<FooterProps> = ({ onSelectArea, onOpenLegal }) => 
             </p>
           </div>
 
-          {/* 4 Service Areas */}
+          {/* 4 Solution Categories + Hub */}
           <div className="lg:col-span-3 space-y-3">
             <h3 className="text-xs font-mono font-semibold text-zinc-900 dark:text-zinc-200">
               {t('footer_areas_title')}
             </h3>
             <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
-              {areas.map((area) => (
-                <li key={area.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectArea(area.id)}
-                    className="hover:text-zinc-950 dark:hover:text-[#e5c787] transition-colors cursor-pointer text-left"
+              <li>
+                <AppLink
+                  href={getSolutionsHubPath(lang)}
+                  className="font-medium text-zinc-900 dark:text-[#e5c787] hover:underline"
+                >
+                  {lang === 'en' ? 'All Solutions (20)' : 'Todas las Soluciones (20)'}
+                </AppLink>
+              </li>
+              {SOLUTION_CATEGORIES.map((category) => (
+                <li key={category.id}>
+                  <AppLink
+                    href={getCategoryPath(category.id, lang)}
+                    className="hover:text-zinc-950 dark:hover:text-[#e5c787] transition-colors"
                   >
-                    {area.shortTitle}
-                  </button>
+                    {category.shortName[lang]}
+                  </AppLink>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Navigation Mirror */}
+          {/* Curated High-Demand Solutions (no saturation) */}
+          <div className="lg:col-span-3 space-y-3">
+            <h3 className="text-xs font-mono font-semibold text-zinc-900 dark:text-zinc-200">
+              {lang === 'en' ? 'KEY SOLUTIONS' : 'SOLUCIONES DESTACADAS'}
+            </h3>
+            <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+              {FEATURED_FOOTER_SERVICES.map((serviceId) => {
+                const svc = getServiceById(serviceId);
+                return (
+                  <li key={svc.id}>
+                    <AppLink
+                      href={getServicePath(svc.id, lang)}
+                      className="hover:text-zinc-950 dark:hover:text-[#e5c787] transition-colors"
+                    >
+                      {svc.shortName[lang]}
+                    </AppLink>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          {/* Navigation & Direct Contact */}
           <div className="lg:col-span-2 space-y-3">
             <h3 className="text-xs font-mono font-semibold text-zinc-900 dark:text-zinc-200">
               {t('footer_nav_title')}
             </h3>
             <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
               <li>
-                <a href="#servicios" className="hover:text-zinc-950 dark:hover:text-white transition-colors">
-                  {t('nav_services')}
-                </a>
-              </li>
-              <li>
-                <a href="#portfolio" className="hover:text-zinc-950 dark:hover:text-white transition-colors">
+                <AppLink
+                  href={`${homePath}#portfolio`}
+                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                >
                   {t('nav_portfolio')}
-                </a>
+                </AppLink>
               </li>
               <li>
-                <a href="#metodologia" className="hover:text-zinc-950 dark:hover:text-white transition-colors">
+                <AppLink
+                  href={`${homePath}#metodologia`}
+                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                >
                   {t('nav_methodology')}
-                </a>
+                </AppLink>
               </li>
               <li>
-                <a href="#cotizador" className="hover:text-zinc-950 dark:hover:text-white transition-colors">
+                <AppLink
+                  href={getCalculatorPath(lang)}
+                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                >
                   {t('nav_calculator')}
-                </a>
+                </AppLink>
               </li>
               <li>
-                <a href="#faq" className="hover:text-zinc-950 dark:hover:text-white transition-colors">
-                  {t('nav_faq')}
-                </a>
-              </li>
-              <li>
-                <a href="#contacto" className="hover:text-zinc-950 dark:hover:text-white transition-colors">
+                <AppLink
+                  href={getContactPath(lang)}
+                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                >
                   {t('nav_contact')}
-                </a>
+                </AppLink>
               </li>
             </ul>
-          </div>
 
-          {/* Contact Summary */}
-          <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-xs font-mono font-semibold text-zinc-900 dark:text-zinc-200">
-              {t('footer_contact_title')}
-            </h3>
-            <div className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+            <div className="pt-3 border-t border-zinc-200/80 dark:border-white/[0.06] space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
               <p>
                 <a
                   href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}

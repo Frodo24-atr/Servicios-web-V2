@@ -1,7 +1,24 @@
-import { ContactFormData, ContactServiceOption, Language } from '../types';
+import {
+  ContactFormData,
+  ContactServiceOption,
+  ContactSpecificServiceOption,
+  Language,
+  ServiceAreaId,
+} from '../types';
 import { translate } from '../i18n/translations';
+import {
+  getServiceById,
+  getServicesByCategory,
+  isValidCategoryId,
+  isValidServiceId,
+} from '../data/solutions/index';
 
 export type ContactValidationErrors = Partial<Record<'name' | 'email' | 'message', string>>;
+
+export interface SpecificServiceChoice {
+  value: ContactSpecificServiceOption;
+  label: string;
+}
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -42,13 +59,112 @@ export function getContactServiceLabel(service: ContactServiceOption, lang: Lang
       return translate(lang, 'contact_opt_automation');
     case 'digitalization':
       return translate(lang, 'contact_opt_digitalization');
+    case 'multiple':
+      return lang === 'en' ? 'Multiple areas / Combined project' : 'Múltiples áreas / Proyecto integral';
+    case 'other':
+      return lang === 'en' ? 'Other technology inquiry' : 'Otra consulta tecnológica';
     default:
       return translate(lang, 'contact_opt_undecided');
   }
 }
 
+export function getSpecificServiceOptionsForArea(
+  area: ContactServiceOption,
+  lang: Language
+): SpecificServiceChoice[] {
+  if (isValidCategoryId(area)) {
+    const areaServices = getServicesByCategory(area as ServiceAreaId);
+    return [
+      {
+        value: 'unsure',
+        label:
+          lang === 'en'
+            ? 'Not sure yet / Need guidance within this area'
+            : 'Todavía no estoy seguro / Quiero asesoramiento en esta área',
+      },
+      ...areaServices.map((svc) => ({
+        value: svc.id as ContactSpecificServiceOption,
+        label: svc.name[lang],
+      })),
+      {
+        value: 'multiple',
+        label:
+          lang === 'en'
+            ? 'Combination of several services'
+            : 'Combinación de varios servicios',
+      },
+      {
+        value: 'other',
+        label: lang === 'en' ? 'Other specific need' : 'Otra necesidad específica',
+      },
+    ];
+  }
+
+  return [
+    {
+      value: 'unsure',
+      label:
+        lang === 'en'
+          ? 'Need an initial diagnosis to define scope'
+          : 'Necesito un diagnóstico inicial para definir alcance',
+    },
+    {
+      value: 'multiple',
+      label:
+        lang === 'en'
+          ? 'Integral project combining web, systems, or automation'
+          : 'Proyecto integral (web, sistema y/o automatización)',
+    },
+    {
+      value: 'other',
+      label: lang === 'en' ? 'Other specific need' : 'Otra necesidad específica',
+    },
+  ];
+}
+
+export function reconcileSpecificServiceForArea(
+  area: ContactServiceOption,
+  currentSpecific: ContactSpecificServiceOption | undefined
+): ContactSpecificServiceOption {
+  if (!currentSpecific) return 'unsure';
+  if (currentSpecific === 'unsure' || currentSpecific === 'multiple' || currentSpecific === 'other') {
+    return currentSpecific;
+  }
+  if (isValidCategoryId(area) && isValidServiceId(currentSpecific)) {
+    const svc = getServiceById(currentSpecific);
+    if (svc.categoryId === area) return currentSpecific;
+  }
+  return 'unsure';
+}
+
+export function getSpecificServiceLabel(
+  specificService: ContactSpecificServiceOption | undefined,
+  lang: Language
+): string | null {
+  if (!specificService) return null;
+  if (isValidServiceId(specificService)) {
+    return getServiceById(specificService).name[lang];
+  }
+  if (specificService === 'multiple') {
+    return lang === 'en'
+      ? 'Combination of several services'
+      : 'Combinación de varios servicios';
+  }
+  if (specificService === 'other') {
+    return lang === 'en' ? 'Other specific need' : 'Otra necesidad específica';
+  }
+  if (specificService === 'unsure') {
+    return lang === 'en'
+      ? 'To be defined in initial diagnosis'
+      : 'A definir en diagnóstico inicial';
+  }
+  return null;
+}
+
 export function buildContactSummaryText(data: ContactFormData, lang: Language): string {
   const serviceLabel = getContactServiceLabel(data.service, lang);
+  const specificLabel = getSpecificServiceLabel(data.specificService, lang);
+
   if (lang === 'en') {
     return [
       'Hello Vértice Web Studio, here are my project inquiry details:',
@@ -56,11 +172,12 @@ export function buildContactSummaryText(data: ContactFormData, lang: Language): 
       `Name: ${data.name.trim() || 'Not provided'}`,
       `Email: ${data.email.trim() || 'Not provided'}`,
       data.phone.trim() ? `Phone / WhatsApp: ${data.phone.trim()}` : null,
-      `Service area: ${serviceLabel}`,
+      `Area of interest: ${serviceLabel}`,
+      specificLabel ? `Specific service: ${specificLabel}` : null,
       data.budget.trim() ? `Approximate budget: ${data.budget.trim()}` : null,
       `Project details: ${data.message.trim() || 'Initial consultation request'}`,
     ]
-      .filter((line): line is string => Boolean(line !== null))
+      .filter((line): line is string => line !== null)
       .join('\n');
   }
 
@@ -71,10 +188,11 @@ export function buildContactSummaryText(data: ContactFormData, lang: Language): 
     `Correo: ${data.email.trim() || 'No especificado'}`,
     data.phone.trim() ? `Teléfono / WhatsApp: ${data.phone.trim()}` : null,
     `Área de interés: ${serviceLabel}`,
+    specificLabel ? `Servicio específico: ${specificLabel}` : null,
     data.budget.trim() ? `Presupuesto aproximado: ${data.budget.trim()}` : null,
     `Detalle del proyecto: ${data.message.trim() || 'Solicitud de diagnóstico inicial'}`,
   ]
-    .filter((line): line is string => Boolean(line !== null))
+    .filter((line): line is string => line !== null)
     .join('\n');
 }
 
@@ -96,10 +214,16 @@ export function buildDirectMailtoUrl(
   if (!cleanRecipient) return null;
 
   const serviceLabel = getContactServiceLabel(data.service, lang);
+  const specificLabel = getSpecificServiceLabel(data.specificService, lang);
+  const scopeTag =
+    specificLabel && data.specificService && isValidServiceId(data.specificService)
+      ? `${serviceLabel} — ${specificLabel}`
+      : serviceLabel;
+
   const subject =
     lang === 'en'
-      ? `Project Inquiry — ${data.name.trim() || 'Prospective Client'} (${serviceLabel})`
-      : `Consulta de Proyecto — ${data.name.trim() || 'Contacto'} (${serviceLabel})`;
+      ? `Project Inquiry — ${data.name.trim() || 'Prospective Client'} (${scopeTag})`
+      : `Consulta de Proyecto — ${data.name.trim() || 'Contacto'} (${scopeTag})`;
   const body = buildContactSummaryText(data, lang);
 
   return `mailto:${cleanRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -133,12 +257,16 @@ export async function submitContactInquiry(
   }
 
   const serviceLabel = getContactServiceLabel(data.service, lang);
+  const specificLabel = getSpecificServiceLabel(data.specificService, lang);
+
   const payload = {
     _subject: `Nueva consulta Vértice Web Studio — ${data.name.trim()}`,
     name: data.name.trim(),
     email: data.email.trim(),
     phone: data.phone.trim() || (lang === 'en' ? 'Not provided' : 'No especificado'),
+    serviceArea: serviceLabel,
     service: serviceLabel,
+    specificService: specificLabel || (lang === 'en' ? 'To be defined' : 'A definir'),
     budget: data.budget.trim() || (lang === 'en' ? 'To be defined' : 'A definir'),
     message: data.message.trim(),
     language: lang,

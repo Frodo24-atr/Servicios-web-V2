@@ -1,9 +1,16 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { MessageSquare } from 'lucide-react';
 import { MotionConfig } from 'motion/react';
 import { AppProvider, useApp } from './context/ThemeLanguageContext';
+import { RouterProvider, useRouter } from './context/RouterContext';
 import { siteConfig } from './config/siteConfig';
-import { ContactServiceOption, PortfolioProject, ServiceAreaId } from './types';
+import {
+  ContactServiceOption,
+  ContactSpecificServiceOption,
+  PortfolioProject,
+  ServiceAreaId,
+} from './types';
+import { getCalculatorPath, getContactPath } from './data/solutions/index';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
@@ -16,14 +23,50 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { LegalModal } from './components/LegalModal';
 
+// Code-split multipage views so Home stays fast and lean
+const SolutionsHubPage = lazy(() =>
+  import('./pages/SolutionsHubPage').then((m) => ({ default: m.SolutionsHubPage }))
+);
+const CategoryPage = lazy(() =>
+  import('./pages/CategoryPage').then((m) => ({ default: m.CategoryPage }))
+);
+const ServiceDetailPage = lazy(() =>
+  import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage }))
+);
+const CalculatorPage = lazy(() =>
+  import('./pages/CalculatorPage').then((m) => ({ default: m.CalculatorPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
+
+function RouteLoadingFallback() {
+  return (
+    <div className="pt-32 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[65vh]">
+      <div className="animate-pulse space-y-5 max-w-3xl">
+        <div className="h-3 w-40 rounded bg-zinc-200 dark:bg-white/[0.08]" />
+        <div className="h-10 w-3/4 rounded bg-zinc-200 dark:bg-white/[0.08]" />
+        <div className="h-4 w-full rounded bg-zinc-200 dark:bg-white/[0.06]" />
+        <div className="h-4 w-5/6 rounded bg-zinc-200 dark:bg-white/[0.06]" />
+      </div>
+    </div>
+  );
+}
+
 function VerticeStudioShell() {
   const { lang, t } = useApp();
+  const { route, navigate } = useRouter();
 
   const [selectedServiceArea, setSelectedServiceArea] = useState<ServiceAreaId>('web');
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [legalTab, setLegalTab] = useState<'privacy' | 'terms' | null>(null);
 
   const [contactService, setContactService] = useState<ContactServiceOption>('undecided');
+  const [contactSpecificService, setContactSpecificService] =
+    useState<ContactSpecificServiceOption>('unsure');
   const [contactBudget, setContactBudget] = useState<string>('');
   const [contactMessage, setContactMessage] = useState<string>('');
 
@@ -41,29 +84,48 @@ function VerticeStudioShell() {
 
   const handleConsultArea = (area: ServiceAreaId) => {
     setContactService(area);
-    scrollToSection('contacto');
+    setContactSpecificService('unsure');
+    if (route.page === 'home') {
+      scrollToSection('contacto');
+    } else {
+      navigate(getContactPath(lang, { area }));
+    }
   };
 
   const handleOpenContact = () => {
-    scrollToSection('contacto');
+    if (route.page === 'home') {
+      scrollToSection('contacto');
+    } else {
+      navigate(getContactPath(lang));
+    }
   };
 
   const handleApplyCalculatorEstimate = (budgetString: string, details: string) => {
     setContactService('web');
+    setContactSpecificService('unsure');
     setContactBudget(budgetString);
     setContactMessage(details);
-    scrollToSection('contacto');
+    if (route.page === 'home') {
+      scrollToSection('contacto');
+    } else {
+      navigate(getContactPath(lang, { area: 'web' }));
+    }
   };
 
   const handleConsultSimilarProject = (project: PortfolioProject) => {
     setSelectedProject(null);
     setContactService(project.serviceArea);
+    setContactSpecificService('unsure');
     const intro =
       lang === 'en'
         ? `I saw "${project.title}" in your portfolio and would like to discuss a tailored solution for my business.`
         : `Vi "${project.title}" en el portfolio y me gustaría conversar sobre una solución a medida para mi negocio.`;
     setContactMessage(intro);
-    scrollToSection('contacto');
+    if (route.page === 'home') {
+      scrollToSection('contacto');
+    } else {
+      navigate(getContactPath(lang, { area: project.serviceArea }));
+    }
   };
 
   const handleClearPrefilledQuote = () => {
@@ -71,8 +133,16 @@ function VerticeStudioShell() {
     setContactMessage('');
   };
 
+  const handleEditQuote = () => {
+    if (route.page === 'home') {
+      scrollToSection('cotizador');
+    } else {
+      navigate(getCalculatorPath(lang));
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-[#fafaf8] dark:bg-[#09090b] text-[#111113] dark:text-[#f4f4f5] transition-colors">
+    <div className="min-h-screen bg-[#fafaf8] dark:bg-[#09090b] text-[#111113] dark:text-[#f4f4f5] transition-colors flex flex-col">
       {/* Accessible Skip Link */}
       <a
         href="#contenido-principal"
@@ -83,47 +153,72 @@ function VerticeStudioShell() {
 
       <Navbar onOpenContact={handleOpenContact} />
 
-      {/* Approved 7-section flow: Inicio -> Servicios -> Portfolio -> Metodología -> Cotizador -> FAQ -> Contacto */}
-      <main id="contenido-principal">
-        <Hero
-          onSelectArea={handleSelectAreaAndScroll}
-          onOpenContact={handleOpenContact}
-        />
+      <main id="contenido-principal" className="flex-1">
+        {route.page === 'home' ? (
+          <>
+            {/* Approved 7-section flow: Inicio -> Servicios -> Portfolio -> Metodología -> Cotizador -> FAQ -> Contacto */}
+            <Hero
+              onSelectArea={handleSelectAreaAndScroll}
+              onOpenContact={handleOpenContact}
+            />
 
-        <ServicesSection
-          selectedArea={selectedServiceArea}
-          onSelectArea={setSelectedServiceArea}
-          onConsultArea={handleConsultArea}
-          onGoToCalculator={() => scrollToSection('cotizador')}
-        />
+            <ServicesSection
+              selectedArea={selectedServiceArea}
+              onSelectArea={setSelectedServiceArea}
+              onConsultArea={handleConsultArea}
+              onGoToCalculator={() => scrollToSection('cotizador')}
+            />
 
-        <PortfolioSection
-          onSelectProject={setSelectedProject}
-          onRequestConsultation={handleOpenContact}
-        />
+            <PortfolioSection
+              onSelectProject={setSelectedProject}
+              onRequestConsultation={handleOpenContact}
+            />
 
-        <ProcessSection />
+            <ProcessSection />
 
-        <ProjectCalculator
-          onApplyEstimate={handleApplyCalculatorEstimate}
-          onRequestCustomDiagnosis={() => handleConsultArea('systems')}
-        />
+            <ProjectCalculator
+              onApplyEstimate={handleApplyCalculatorEstimate}
+              onRequestCustomDiagnosis={() => handleConsultArea('systems')}
+            />
 
-        <FaqSection />
+            <FaqSection />
 
-        <ContactSection
-          prefilledService={contactService}
-          prefilledBudget={contactBudget}
-          prefilledMessage={contactMessage}
-          onClearPrefilledQuote={handleClearPrefilledQuote}
-          onEditQuote={() => scrollToSection('cotizador')}
-        />
+            <ContactSection
+              prefilledService={contactService}
+              prefilledSpecificService={contactSpecificService}
+              prefilledBudget={contactBudget}
+              prefilledMessage={contactMessage}
+              onClearPrefilledQuote={handleClearPrefilledQuote}
+              onEditQuote={handleEditQuote}
+            />
+          </>
+        ) : (
+          <Suspense fallback={<RouteLoadingFallback />}>
+            {route.page === 'solutions' && <SolutionsHubPage />}
+            {route.page === 'category' && <CategoryPage categoryId={route.categoryId} />}
+            {route.page === 'service' && <ServiceDetailPage serviceId={route.serviceId} />}
+            {route.page === 'calculator' && (
+              <CalculatorPage
+                onApplyEstimate={handleApplyCalculatorEstimate}
+                onRequestCustomDiagnosis={() => handleConsultArea('systems')}
+              />
+            )}
+            {route.page === 'contact' && (
+              <ContactPage
+                prefilledService={contactService}
+                prefilledSpecificService={contactSpecificService}
+                prefilledBudget={contactBudget}
+                prefilledMessage={contactMessage}
+                onClearPrefilledQuote={handleClearPrefilledQuote}
+                onEditQuote={handleEditQuote}
+              />
+            )}
+            {route.page === 'not-found' && <NotFoundPage invalidPathname={route.pathname} />}
+          </Suspense>
+        )}
       </main>
 
-      <Footer
-        onSelectArea={handleSelectAreaAndScroll}
-        onOpenLegal={(tab) => setLegalTab(tab)}
-      />
+      <Footer onOpenLegal={(tab) => setLegalTab(tab)} />
 
       {/* Modals */}
       <ProjectModal
@@ -156,7 +251,9 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AppProvider>
-        <VerticeStudioShell />
+        <RouterProvider>
+          <VerticeStudioShell />
+        </RouterProvider>
       </AppProvider>
     </MotionConfig>
   );

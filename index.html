@@ -49,9 +49,21 @@
           } else {
             document.documentElement.classList.add('dark');
           }
-          var savedLang = localStorage.getItem('vertice-lang');
-          if (savedLang === 'en') {
+          var pathname = window.location.pathname || '/';
+          if (pathname === '/en' || pathname.indexOf('/en/') === 0) {
             document.documentElement.lang = 'en';
+          } else if (
+            pathname === '/soluciones' ||
+            pathname.indexOf('/soluciones/') === 0 ||
+            pathname === '/cotizador' ||
+            pathname === '/contacto'
+          ) {
+            document.documentElement.lang = 'es';
+          } else {
+            var savedLang = localStorage.getItem('vertice-lang');
+            if (savedLang === 'en') {
+              document.documentElement.lang = 'en';
+            }
           }
         } catch (e) {}
       })();

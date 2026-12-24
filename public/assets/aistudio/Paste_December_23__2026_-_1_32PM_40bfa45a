@@ -1,0 +1,1215 @@
+# FASE 6 — EXPANSIÓN DE ARQUITECTURA MULTIPÁGINA Y
+# DESARROLLO DE PÁGINAS COMERCIALES ESPECIALIZADAS
+
+Actuá como un equipo senior compuesto por:
+
+- Arquitecto de software.
+- Desarrollador frontend especializado en React y TypeScript.
+- Diseñador UI/UX especializado en agencias tecnológicas premium.
+- Especialista en arquitectura de información.
+- Especialista en SEO técnico y semántico.
+- Especialista en optimización de conversiones (CRO).
+- Copywriter profesional especializado en servicios B2B y B2C.
+- Consultor de transformación digital empresarial.
+
+Continuaremos trabajando sobre la implementación ACTUAL de
+Vértice Web Studio.
+
+Las fases anteriores se consideran finalizadas.
+
+Antes de comenzar, inspeccioná la estructura actual del proyecto,
+las páginas existentes, componentes, rutas, estilos, traducciones,
+configuraciones y funcionalidades implementadas.
+
+No reiniciar el proyecto desde cero.
+No reemplazar la identidad visual existente.
+No eliminar funcionalidades actuales.
+No modificar arbitrariamente las decisiones tomadas anteriormente.
+
+Esta fase consiste en ampliar la profundidad comercial y
+arquitectónica del sitio web.
+
+========================================================
+1. OBJETIVO PRINCIPAL
+========================================================
+
+Actualmente Vértice Web Studio cuenta con cuatro áreas
+principales de soluciones tecnológicas.
+
+Quiero profundizar esta arquitectura desarrollando una página
+individual, completa, diferenciada y profesional para cada
+tipo de servicio que ofrecemos.
+
+Cada servicio deberá disponer de:
+
+- URL independiente.
+- Contenido comercial específico.
+- Identidad visual coherente con la marca.
+- Propuesta de valor propia.
+- Explicación detallada.
+- Beneficios.
+- Funcionalidades.
+- Ejemplos visuales.
+- Casos de uso.
+- Preguntas frecuentes.
+- Servicios relacionados.
+- Llamadas a la acción.
+- Metadatos SEO individuales.
+- Acceso directo al formulario de contacto.
+- Acceso al cotizador cuando corresponda.
+
+Estas páginas deberán funcionar como páginas de destino
+independientes para campañas publicitarias, prospección
+comercial y posicionamiento orgánico.
+
+Un visitante deberá poder ingresar directamente a cualquiera
+de estas páginas, comprender la solución y solicitar un
+presupuesto sin necesidad de visitar previamente el inicio.
+
+========================================================
+2. NUEVA ARQUITECTURA DE SERVICIOS
+========================================================
+
+Conservar las cuatro páginas generales existentes.
+
+Crear las siguientes 20 páginas comerciales individuales,
+organizadas jerárquicamente dentro de sus categorías.
+
+Adaptar las rutas propuestas a la arquitectura actual cuando
+sea necesario, preservando las URLs ya existentes.
+
+--------------------------------------------------------
+CATEGORÍA 1 — DESARROLLO WEB Y E-COMMERCE
+--------------------------------------------------------
+
+Página principal de categoría:
+
+/soluciones/desarrollo-web
+
+Páginas individuales:
+
+01. Landing Pages
+
+/soluciones/desarrollo-web/landing-pages
+
+02. Sitios Web Corporativos
+
+/soluciones/desarrollo-web/web-corporativa
+
+03. Tiendas Online y E-commerce
+
+/soluciones/desarrollo-web/ecommerce
+
+04. Rediseño y Optimización Web
+
+/soluciones/desarrollo-web/rediseno-web
+
+05. Mantenimiento y Soporte Web
+
+/soluciones/desarrollo-web/mantenimiento-web
+
+--------------------------------------------------------
+CATEGORÍA 2 — SISTEMAS Y APLICACIONES
+--------------------------------------------------------
+
+Página principal de categoría:
+
+/soluciones/sistemas-aplicaciones
+
+Páginas individuales:
+
+06. Sistemas de Gestión Empresarial
+
+/soluciones/sistemas-aplicaciones/sistemas-gestion
+
+07. CRM y Gestión de Clientes
+
+/soluciones/sistemas-aplicaciones/crm
+
+08. Sistemas de Turnos y Reservas
+
+/soluciones/sistemas-aplicaciones/turnos-reservas
+
+09. Aplicaciones Web Personalizadas
+
+/soluciones/sistemas-aplicaciones/aplicaciones-web
+
+10. Plataformas Digitales y MVP
+
+/soluciones/sistemas-aplicaciones/plataformas-mvp
+
+--------------------------------------------------------
+CATEGORÍA 3 — AUTOMATIZACIÓN E INTELIGENCIA ARTIFICIAL
+--------------------------------------------------------
+
+Página principal de categoría:
+
+/soluciones/automatizacion-ia
+
+Páginas individuales:
+
+11. Automatización de Procesos
+
+/soluciones/automatizacion-ia/automatizacion-procesos
+
+12. Chatbots y Atención Automatizada
+
+/soluciones/automatizacion-ia/chatbots
+
+13. Asistentes de Inteligencia Artificial
+
+/soluciones/automatizacion-ia/asistentes-ia
+
+14. Integraciones entre Sistemas y APIs
+
+/soluciones/automatizacion-ia/integraciones
+
+15. Procesamiento Inteligente de Documentos
+
+/soluciones/automatizacion-ia/procesamiento-documental
+
+--------------------------------------------------------
+CATEGORÍA 4 — DIGITALIZACIÓN EMPRESARIAL E INDUSTRIAL
+--------------------------------------------------------
+
+Página principal de categoría:
+
+/soluciones/digitalizacion-empresarial
+
+Páginas individuales:
+
+16. Gestión Documental Digital
+
+/soluciones/digitalizacion-empresarial/gestion-documental
+
+17. Control de Vencimientos y Alertas
+
+/soluciones/digitalizacion-empresarial/control-vencimientos
+
+18. Gestión de Mantenimiento Industrial
+
+/soluciones/digitalizacion-empresarial/mantenimiento-industrial
+
+19. Digitalización de Procesos Operativos
+
+/soluciones/digitalizacion-empresarial/procesos-operativos
+
+20. Dashboards e Inteligencia de Negocio
+
+/soluciones/digitalizacion-empresarial/dashboards
+
+Todas las páginas deben contar con versiones equivalentes
+en inglés, respetando el sistema de internacionalización
+existente.
+
+========================================================
+3. NUEVA SECCIÓN INTERACTIVA EN LA PÁGINA PRINCIPAL
+========================================================
+
+Este punto es FUNDAMENTAL.
+
+Quiero que las 20 páginas individuales sean fácilmente
+accesibles desde la página principal.
+
+No quiero que el visitante tenga que ingresar obligatoriamente
+a una categoría para descubrir cada servicio.
+
+Crear una sección comercial interactiva denominada:
+
+"¿Qué solución necesita tu negocio?"
+
+Subtítulo sugerido:
+
+"Explorá nuestras soluciones y encontrá la tecnología que
+mejor se adapta a tus objetivos."
+
+Ubicar esta sección estratégicamente después del Hero o
+integrada en la presentación actual de servicios.
+
+Evitar duplicar secciones existentes.
+
+La sección debe permitir explorar las cuatro categorías
+principales mediante un selector visual.
+
+Categorías:
+
+- Desarrollo Web.
+- Sistemas y Aplicaciones.
+- Automatización e IA.
+- Digitalización Empresarial.
+
+Al seleccionar una categoría se deberán mostrar sus cinco
+servicios individuales.
+
+Cada servicio debe presentar:
+
+- Iconografía representativa.
+- Nombre comercial.
+- Descripción breve y clara.
+- Beneficio principal.
+- Recurso visual cuando aporte valor.
+- Botón o enlace "Explorar solución".
+- Acceso directo a su página individual.
+
+El enlace debe ser un enlace real y navegable.
+
+No utilizar únicamente eventos JavaScript sin href.
+
+Incluir una opción para acceder a la página completa
+de cada categoría.
+
+Diseñar una experiencia visual premium, editorial,
+interactiva y de fácil comprensión.
+
+No mostrar veinte tarjetas idénticas simultáneamente
+en la página principal.
+
+Evaluar una composición que combine:
+
+- Selector de categorías.
+- Listado de servicios.
+- Panel de previsualización dinámica.
+- Imágenes o mockups representativos.
+- Microinteracciones discretas.
+- Transiciones suaves.
+
+En escritorio, una posible composición sería:
+
+Columna izquierda:
+
+- Categorías.
+- Listado de servicios seleccionados.
+- Descripciones breves.
+
+Columna derecha:
+
+- Previsualización visual del servicio activo.
+- Beneficios principales.
+- CTA hacia la página individual.
+
+Esta composición es orientativa.
+
+Tomar decisiones de diseño profesionales según el espacio
+disponible y la identidad actual del sitio.
+
+En dispositivos móviles adaptar la experiencia mediante
+selectores accesibles, acordeones o listados expandibles.
+
+No depender exclusivamente del hover.
+
+Todos los servicios deben poder descubrirse mediante
+teclado y pantallas táctiles.
+
+========================================================
+4. NAVEGACIÓN Y MEGAMENÚ
+========================================================
+
+Actualizar el menú principal de navegación.
+
+Al desplegar "Soluciones", presentar un megamenú comercial
+organizado en cuatro columnas cuando el ancho lo permita.
+
+Cada columna contendrá:
+
+- Nombre de la categoría.
+- Icono representativo.
+- Cinco enlaces a servicios individuales.
+- Acceso a la categoría completa.
+
+Incluir un acceso general a todas las soluciones.
+
+El diseño debe mantenerse limpio, profesional y organizado.
+
+Evitar textos excesivamente largos dentro del megamenú.
+
+En dispositivos móviles utilizar una estructura de menú
+expandible por categorías.
+
+Permitir:
+
+- Navegación por teclado.
+- Cierre mediante Escape.
+- Cierre al seleccionar una opción.
+- Cierre al hacer clic fuera.
+- Gestión correcta del foco.
+- Identificación de la sección activa.
+- Desplazamiento interno si el contenido supera la pantalla.
+
+Actualizar también el footer para facilitar el acceso a
+las soluciones más importantes.
+
+No saturar el footer con enlaces innecesarios.
+
+========================================================
+5. ESTRUCTURA DE CADA PÁGINA INDIVIDUAL
+========================================================
+
+Cada página debe tener una estructura comercial completa.
+
+No quiero páginas superficiales de dos o tres párrafos.
+
+Cada una debe responder las preguntas que tendría un cliente
+interesado en contratar ese servicio.
+
+Utilizar la siguiente estructura como base flexible.
+
+--------------------------------------------------------
+A. BREADCRUMBS
+--------------------------------------------------------
+
+Ejemplo:
+
+Inicio > Soluciones > Desarrollo Web > E-commerce
+
+Todos los niveles anteriores deben ser navegables.
+
+--------------------------------------------------------
+B. HERO ESPECÍFICO
+--------------------------------------------------------
+
+Incluir:
+
+- Identificación de la categoría.
+- H1 único.
+- Propuesta de valor específica.
+- Descripción comercial.
+- CTA principal personalizado.
+- CTA secundario.
+- Imagen, mockup o demostración visual propia.
+
+El encabezado debe comunicar el beneficio para el cliente,
+no limitarse al nombre técnico del servicio.
+
+Ejemplo para E-commerce:
+
+"Tu tienda online, preparada para vender."
+
+Ejemplo para mantenimiento industrial:
+
+"Organizá el mantenimiento de tus equipos desde un solo lugar."
+
+Ejemplo para CRM:
+
+"Centralizá tus clientes y no pierdas oportunidades de venta."
+
+--------------------------------------------------------
+C. PROBLEMAS QUE RESUELVE
+--------------------------------------------------------
+
+Identificar entre tres y seis problemas reales y específicos
+del cliente objetivo.
+
+Utilizar situaciones cotidianas que permitan al visitante
+identificarse.
+
+Evitar argumentos genéricos.
+
+--------------------------------------------------------
+D. PRESENTACIÓN DE LA SOLUCIÓN
+--------------------------------------------------------
+
+Explicar de manera sencilla:
+
+- Qué desarrollamos.
+- Cómo funciona.
+- Qué procesos permite mejorar.
+- Cómo se adapta al negocio.
+- Qué necesita aportar el cliente.
+- Cuáles son sus limitaciones.
+
+--------------------------------------------------------
+E. FUNCIONALIDADES PRINCIPALES
+--------------------------------------------------------
+
+Presentar funcionalidades concretas y diferenciadas.
+
+Acompañarlas de ejemplos visuales y explicaciones simples.
+
+Diferenciar entre:
+
+- Funcionalidades principales.
+- Funcionalidades opcionales.
+- Integraciones adicionales.
+- Servicios externos necesarios.
+
+No prometer que todas las funcionalidades están incluidas
+en cualquier presupuesto.
+
+--------------------------------------------------------
+F. DEMOSTRACIÓN VISUAL
+--------------------------------------------------------
+
+Incorporar una representación visual específicamente
+relacionada con el servicio.
+
+Puede ser:
+
+- Mockup de interfaz.
+- Dashboard.
+- Simulación interactiva.
+- Vista previa de aplicación.
+- Flujo de automatización.
+- Comparativa visual.
+- Ejemplo de proceso.
+- Representación de un sistema.
+
+Las demostraciones deben ser visualmente profesionales.
+
+Utilizar datos ficticios claramente identificados como
+ilustrativos cuando sea necesario.
+
+Nunca presentar una demostración como un cliente real.
+
+--------------------------------------------------------
+G. SECTORES Y CASOS DE USO
+--------------------------------------------------------
+
+Mostrar ejemplos concretos de negocios que podrían
+beneficiarse de dicha solución.
+
+Cada ejemplo debe explicar cómo se aplicaría el servicio
+en ese sector.
+
+--------------------------------------------------------
+H. BENEFICIOS
+--------------------------------------------------------
+
+Presentar beneficios claros y razonables.
+
+No inventar porcentajes de crecimiento, productividad,
+rentabilidad o ahorro.
+
+--------------------------------------------------------
+I. PROCESO DE IMPLEMENTACIÓN
+--------------------------------------------------------
+
+Adaptar la metodología al servicio correspondiente.
+
+Ejemplo:
+
+- Diagnóstico inicial.
+- Relevamiento.
+- Definición del alcance.
+- Diseño de la solución.
+- Desarrollo.
+- Pruebas.
+- Implementación.
+- Capacitación y soporte según contratación.
+
+--------------------------------------------------------
+J. INVERSIÓN Y PRESUPUESTO
+--------------------------------------------------------
+
+Para servicios web compatibles con el cotizador:
+
+- Mostrar el precio orientativo existente.
+- Explicar el alcance.
+- Permitir acceder al cotizador preconfigurado.
+
+Para sistemas, automatización y digitalización:
+
+- Explicar de qué depende el presupuesto.
+- Solicitar un diagnóstico personalizado.
+- No inventar precios.
+
+Para servicios de mantenimiento:
+
+- Presentar la posibilidad de contratación recurrente.
+- No inventar planes ni tarifas no aprobadas.
+
+--------------------------------------------------------
+K. PREGUNTAS FRECUENTES
+--------------------------------------------------------
+
+Crear entre cuatro y ocho preguntas específicas para
+cada servicio, según corresponda.
+
+Responder dudas sobre:
+
+- Funcionamiento.
+- Alcance.
+- Plazos.
+- Requisitos.
+- Costos externos.
+- Mantenimiento.
+- Escalabilidad.
+- Integraciones.
+
+Evitar repetir exactamente las mismas preguntas y respuestas
+en todas las páginas.
+
+--------------------------------------------------------
+L. SERVICIOS RELACIONADOS
+--------------------------------------------------------
+
+Mostrar entre dos y cuatro servicios complementarios.
+
+Ejemplo:
+
+E-commerce:
+
+- Automatización de procesos.
+- Integraciones.
+- CRM.
+- Mantenimiento web.
+
+Gestión de mantenimiento:
+
+- Control de vencimientos.
+- Gestión documental.
+- Dashboards.
+- Digitalización de procesos.
+
+Todos los enlaces deben ser funcionales.
+
+--------------------------------------------------------
+M. CTA FINAL PERSONALIZADO
+--------------------------------------------------------
+
+Cada servicio deberá cerrar con una llamada a la acción
+específica.
+
+Ejemplos:
+
+- Quiero crear mi tienda online.
+- Necesito un sistema de gestión.
+- Quiero automatizar mis consultas.
+- Necesito organizar mis documentos.
+- Quiero digitalizar mi taller.
+- Solicitar presupuesto para mi web.
+- Evaluar una integración.
+
+El CTA deberá trasladar al formulario de contacto el
+servicio específico seleccionado.
+
+========================================================
+6. PERSONALIZACIÓN VISUAL DE LAS 20 PÁGINAS
+========================================================
+
+No quiero veinte páginas visualmente idénticas donde
+únicamente cambien los títulos y los textos.
+
+Mantener un sistema de diseño compartido, pero desarrollar
+composiciones y demostraciones visuales específicas para
+cada servicio.
+
+Utilizar las siguientes referencias conceptuales:
+
+01. Landing Pages
+Vista previa de una página de captación con formulario y CTA.
+
+02. Web Corporativa
+Presentación de una empresa mediante una web multipágina.
+
+03. E-commerce
+Catálogo, producto, carrito y proceso de compra ilustrativo.
+
+04. Rediseño Web
+Comparador interactivo de antes y después, utilizando
+ejemplos propios o conceptuales.
+
+05. Mantenimiento Web
+Panel de tareas, actualizaciones y estado de servicios.
+
+06. Sistemas de Gestión
+Dashboard con inventario, pedidos y operaciones.
+
+07. CRM
+Pipeline comercial con oportunidades y seguimiento.
+
+08. Turnos y Reservas
+Calendario interactivo con selección de disponibilidad ficticia.
+
+09. Aplicaciones Web
+Interfaz adaptable a escritorio, tablet y celular.
+
+10. Plataformas y MVP
+Representación de módulos, funcionalidades y etapas
+de evolución de un producto digital.
+
+11. Automatización de Procesos
+Diagrama interactivo con eventos, acciones y resultados.
+
+12. Chatbots
+Simulador local de conversación con respuestas predefinidas.
+
+13. Asistentes IA
+Demostración ilustrativa de consultas empresariales,
+identificada como simulación.
+
+14. Integraciones
+Diagrama de conexión entre distintas herramientas.
+
+15. Procesamiento Documental
+Ejemplo de documento ficticio convertido en datos estructurados.
+
+16. Gestión Documental
+Explorador de documentos, categorías y estados.
+
+17. Control de Vencimientos
+Panel de fechas próximas, alertas y seguimiento.
+
+18. Mantenimiento Industrial
+Panel de maquinaria, órdenes de trabajo y mantenimiento
+preventivo.
+
+19. Procesos Operativos
+Checklist digital y flujo de aprobación ilustrativo.
+
+20. Dashboards
+Gráficos interactivos y filtros con datos demostrativos.
+
+Priorizar demostraciones interactivas de calidad sobre
+elementos decorativos genéricos.
+
+Cuando corresponda, utilizar imágenes profesionales,
+mockups y recursos gráficos optimizados.
+
+Todas las simulaciones deben funcionar localmente.
+
+No conectar servicios reales.
+No realizar pagos.
+No enviar mensajes reales.
+No utilizar APIs de pago sin autorización.
+
+No desarrollar veinte aplicaciones completas.
+
+Las demostraciones deben ser suficientemente funcionales
+para comunicar el potencial de cada solución sin aumentar
+innecesariamente la complejidad del proyecto.
+
+========================================================
+7. CONTENIDO COMERCIAL DIFERENCIADO
+========================================================
+
+Redactar contenido original y específico para cada servicio.
+
+Evitar lenguaje excesivamente técnico.
+
+Utilizar español rioplatense profesional, natural y cercano.
+
+Mantener versiones equivalentes en inglés natural.
+
+Explicar conceptos técnicos mediante ejemplos de negocio.
+
+Ejemplo incorrecto:
+
+"Implementamos soluciones escalables mediante tecnologías
+de última generación para optimizar procesos."
+
+Ejemplo correcto:
+
+"Cuando un cliente completa un formulario, sus datos pueden
+registrarse automáticamente en tu sistema y generar una tarea
+de seguimiento para tu equipo comercial."
+
+Utilizar este enfoque en todas las páginas.
+
+Cada página debe considerar:
+
+- Perfil del cliente.
+- Problema principal.
+- Necesidad comercial.
+- Objeciones frecuentes.
+- Beneficios.
+- Nivel de conocimiento tecnológico.
+- Próximo paso para contratar.
+
+Diferenciar claramente servicios que puedan parecer similares.
+
+Por ejemplo:
+
+- CRM frente a sistema de gestión empresarial.
+- Chatbot frente a asistente de IA.
+- Gestión documental frente a procesamiento documental.
+- Automatización frente a digitalización.
+- Aplicación web frente a plataforma MVP.
+
+Explicar cuándo conviene cada alternativa.
+
+No generar contenido repetitivo únicamente para aumentar
+la cantidad de páginas o palabras.
+
+========================================================
+8. ESPECIAL ATENCIÓN A LA DIGITALIZACIÓN INDUSTRIAL
+========================================================
+
+La digitalización empresarial e industrial es una de las
+áreas estratégicas de Vértice Web Studio.
+
+El fundador cuenta con experiencia técnica electromecánica
+y conocimientos de mantenimiento y procesos industriales.
+
+Aprovechar esta perspectiva para desarrollar propuestas
+comerciales concretas.
+
+La página de gestión de mantenimiento industrial debe explicar
+soluciones como:
+
+- Inventario de maquinaria.
+- Fichas técnicas de equipos.
+- Historial de averías.
+- Registro de intervenciones.
+- Órdenes de trabajo.
+- Mantenimiento preventivo.
+- Mantenimiento correctivo.
+- Control de repuestos.
+- Asignación de responsables.
+- Calendario de mantenimiento.
+- Checklists digitales.
+- Registro fotográfico.
+- Indicadores operativos.
+- Identificación de equipos mediante códigos QR.
+- Reportes descargables.
+
+Mostrar ejemplos aplicables a:
+
+- Industrias metalúrgicas.
+- Talleres.
+- Plantas productivas.
+- Empresas de mantenimiento.
+- Empresas logísticas.
+- Empresas con flotas.
+- Empresas con maquinaria industrial.
+
+Crear una demostración ilustrativa de un sistema de
+mantenimiento con equipos, estados y órdenes de trabajo.
+
+No inventar clientes industriales.
+
+No atribuir certificaciones inexistentes.
+
+No presentar software administrativo como sistema de
+seguridad industrial, control crítico de maquinaria o
+sustituto de procedimientos técnicos obligatorios.
+
+========================================================
+9. INTEGRACIÓN CON EL COTIZADOR
+========================================================
+
+Preservar íntegramente la lógica del cotizador actual.
+
+Conectar las páginas compatibles mediante parámetros.
+
+Landing Pages:
+
+/cotizador?tier=basic
+
+Web Corporativa:
+
+/cotizador?tier=multipage
+
+E-commerce:
+
+/cotizador?tier=ecommerce
+
+Respetar los identificadores reales existentes.
+
+Mantener los precios centralizados en los archivos de datos.
+
+No duplicar los precios manualmente en las páginas.
+
+Cualquier cambio futuro en la configuración del cotizador
+debe reflejarse automáticamente en las páginas de servicios
+correspondientes.
+
+Para el resto de servicios:
+
+- Utilizar diagnóstico personalizado.
+- No mostrar presupuestos automáticos arbitrarios.
+- No inventar valores.
+- No trasladar cotizaciones web incompatibles.
+
+========================================================
+10. INTEGRACIÓN CON EL FORMULARIO DE CONTACTO
+========================================================
+
+Actualizar el formulario de contacto para reconocer
+las cuatro categorías y los veinte servicios específicos.
+
+Implementar campos relacionados:
+
+- Área de interés.
+- Servicio específico.
+
+El segundo campo deberá actualizarse dependiendo del área.
+
+Incluir también:
+
+- Necesito varias soluciones.
+- Todavía no estoy seguro.
+- Otro proyecto.
+
+Ejemplo:
+
+Si el visitante llega desde la página de CRM:
+
+Área: Sistemas y Aplicaciones.
+Servicio: CRM y Gestión de Clientes.
+
+Si llega desde mantenimiento industrial:
+
+Área: Digitalización Empresarial.
+Servicio: Gestión de Mantenimiento Industrial.
+
+Permitir que el visitante modifique la selección.
+
+Precargar los datos mediante parámetros validados o estado
+de navegación.
+
+No sobrescribir mensajes escritos previamente.
+
+Incluir el servicio seleccionado en:
+
+- Resumen del formulario.
+- Mensaje de WhatsApp.
+- Correo electrónico.
+- Datos enviados al endpoint.
+- Copiado de consulta.
+
+Conservar el comportamiento honesto del formulario cuando
+no exista un endpoint configurado.
+
+========================================================
+11. SEO INDIVIDUAL POR SERVICIO
+========================================================
+
+Cada página deberá tener una intención de búsqueda específica.
+
+Implementar:
+
+- URL descriptiva.
+- Título SEO único.
+- Meta description única.
+- H1 específico.
+- Encabezados semánticos.
+- Contenido original.
+- Enlaces internos.
+- Breadcrumbs.
+- Metadatos Open Graph.
+- Imagen social cuando esté disponible.
+- Canonical configurable.
+- Hreflang.
+- Datos estructurados Service.
+- BreadcrumbList.
+- Inclusión en sitemap cuando corresponda.
+
+Ejemplos de términos comerciales:
+
+- Desarrollo de tiendas online.
+- Diseño de landing pages.
+- Desarrollo de sistemas de gestión a medida.
+- CRM personalizado para empresas.
+- Sistemas de turnos online.
+- Automatización de procesos empresariales.
+- Desarrollo de chatbots.
+- Digitalización de empresas.
+- Software de mantenimiento industrial.
+- Sistema de control de vencimientos.
+- Gestión documental para empresas.
+
+Evitar competencia innecesaria entre las páginas de categoría
+y las páginas de servicios individuales.
+
+Las categorías deben responder búsquedas generales.
+
+Las páginas individuales deben responder necesidades más
+específicas.
+
+No crear páginas geográficas artificiales o repetitivas.
+
+No realizar keyword stuffing.
+
+Mantener desactivada la indexación pública mientras no exista
+un dominio definitivo confirmado.
+
+========================================================
+12. ARQUITECTURA TÉCNICA Y ESCALABILIDAD
+========================================================
+
+Implementar una arquitectura mantenible y basada en datos.
+
+No crear veinte componentes gigantescos con código duplicado.
+
+Evaluar una estructura de catálogo centralizado que permita
+definir los servicios mediante objetos tipados.
+
+Cada servicio podrá incluir propiedades como:
+
+- id.
+- slug.
+- categoryId.
+- title.
+- shortTitle.
+- description.
+- heroTitle.
+- heroDescription.
+- problems.
+- features.
+- benefits.
+- industries.
+- useCases.
+- workflow.
+- faq.
+- relatedServices.
+- demoType.
+- calculatorTier.
+- contactService.
+- seo.
+- translations.
+
+Utilizar componentes reutilizables para:
+
+- Hero.
+- Breadcrumbs.
+- Comparativas.
+- Beneficios.
+- Funcionalidades.
+- Preguntas frecuentes.
+- CTA.
+- Servicios relacionados.
+- Demostraciones visuales.
+
+Permitir composiciones diferenciadas mediante variantes
+de layout y componentes específicos cuando corresponda.
+
+Separar claramente:
+
+- Datos comerciales.
+- Componentes visuales.
+- Lógica de negocio.
+- Traducciones.
+- Rutas.
+- Metadatos.
+- Configuración.
+- Pruebas.
+
+El objetivo es que incorporar un servicio nuevo en el futuro
+sea sencillo y no requiera reestructurar toda la aplicación.
+
+Crear una única fuente de información para alimentar:
+
+- Home.
+- Megamenú.
+- Páginas de categorías.
+- Páginas individuales.
+- Footer.
+- Formulario.
+- Orientador de soluciones.
+- Sitemap.
+
+========================================================
+13. RENDIMIENTO Y ACCESIBILIDAD
+========================================================
+
+La incorporación de veinte páginas no debe provocar que
+todas sus imágenes, demostraciones y componentes se descarguen
+al ingresar al inicio.
+
+Implementar:
+
+- Carga diferida por rutas.
+- Code splitting.
+- Importación dinámica de demostraciones.
+- Imágenes optimizadas.
+- Dimensiones explícitas.
+- Prevención de cambios de layout.
+- Carga diferida de recursos secundarios.
+- Optimización de fuentes.
+- Gestión de errores de carga.
+- Navegación accesible.
+- Foco visible.
+- Contraste suficiente.
+- Compatibilidad con lectores de pantalla.
+- Compatibilidad con movimiento reducido.
+- Experiencia táctil completa.
+
+Verificar especialmente pantallas de:
+
+320 px.
+360 px.
+390 px.
+430 px.
+768 px.
+1024 px.
+1440 px.
+1920 px.
+2560 px.
+
+No introducir desplazamientos horizontales accidentales.
+
+No ocultar información esencial exclusivamente detrás
+de animaciones o interacciones hover.
+
+========================================================
+14. PRUEBAS Y CONTROL DE CALIDAD
+========================================================
+
+Conservar las pruebas existentes.
+
+Agregar pruebas específicas para la nueva arquitectura.
+
+Comprobar:
+
+- Existencia de los veinte servicios.
+- Identificadores únicos.
+- Slugs únicos.
+- Categorías correctas.
+- Rutas válidas.
+- Enlaces internos.
+- Traducciones.
+- Servicios relacionados.
+- Ausencia de referencias inexistentes.
+- Integración con el formulario.
+- Integración con el cotizador.
+- Acceso directo.
+- Recarga de subpáginas.
+- Navegación mediante teclado.
+- Funcionamiento del megamenú.
+- Selector de servicios de la Home.
+- Cambio de idioma.
+- Metadatos únicos por página.
+- Páginas inexistentes.
+- Funcionamiento en móvil.
+
+Ejecutar:
+
+npm run lint
+npm run test
+npm run build
+
+Realizar pruebas de navegador cuando el entorno lo permita.
+
+No considerar una página implementada únicamente porque
+devuelve HTTP 200.
+
+Verificar que renderice su contenido específico.
+
+No inventar resultados de pruebas.
+
+========================================================
+15. RESTRICCIONES
+========================================================
+
+- No comenzar desde cero.
+- No eliminar páginas existentes.
+- No modificar precios sin autorización.
+- No cambiar la identidad visual aprobada.
+- No inventar clientes.
+- No inventar resultados comerciales.
+- No inventar testimonios.
+- No inventar métricas.
+- No crear páginas vacías.
+- No utilizar Lorem Ipsum.
+- No crear botones sin funcionalidad.
+- No desarrollar únicamente una plantilla de ejemplo.
+- No implementar solamente una de las veinte páginas.
+- No sustituir páginas individuales por modales.
+- No incorporar dependencias innecesarias.
+- No utilizar APIs pagas.
+- No realizar envíos reales.
+- No publicar el proyecto.
+- No realizar commits ni push automáticos.
+- No activar la indexación pública.
+- No exponer credenciales.
+- No introducir cambios destructivos.
+
+========================================================
+16. METODOLOGÍA DE EJECUCIÓN
+========================================================
+
+ETAPA 1
+Inspeccionar la implementación actual y planificar
+la expansión de la arquitectura.
+
+ETAPA 2
+Crear el catálogo centralizado de servicios y el sistema
+de rutas individuales.
+
+ETAPA 3
+Implementar el explorador interactivo de servicios en
+la página principal y actualizar el megamenú.
+
+ETAPA 4
+Desarrollar las veinte páginas comerciales completas.
+
+ETAPA 5
+Implementar las demostraciones visuales diferenciadas y
+la integración con contacto y cotizador.
+
+ETAPA 6
+Completar traducciones, SEO, accesibilidad y rendimiento.
+
+ETAPA 7
+Ejecutar pruebas, corregir problemas y verificar resultados.
+
+ETAPA 8
+Entregar el informe final.
+
+Avanzar automáticamente por todas las etapas.
+
+No detenerse después de presentar una propuesta o desarrollar
+una única página de ejemplo.
+
+Tomar decisiones técnicas ordinarias de manera autónoma.
+
+Si existieran limitaciones del entorno, documentarlas
+con precisión y continuar con las tareas independientes.
+
+========================================================
+17. INFORME FINAL OBLIGATORIO
+========================================================
+
+Al finalizar, entregar:
+
+1. Resumen de implementación.
+2. Árbol actualizado del proyecto.
+3. Listado de las veinte páginas creadas.
+4. URL individual de cada servicio.
+5. Descripción de cada demostración visual.
+6. Funcionamiento del explorador de la página principal.
+7. Funcionamiento del megamenú.
+8. Integración con el cotizador.
+9. Integración con contacto.
+10. Sistema de traducciones.
+11. Optimizaciones SEO.
+12. Mejoras de rendimiento.
+13. Pruebas ejecutadas y resultados reales.
+14. Problemas detectados y solucionados.
+15. Limitaciones pendientes.
+
+Incluir una tabla individual de verificación de los veinte
+servicios con las siguientes columnas:
+
+- Servicio.
+- URL.
+- Contenido.
+- Demostración visual.
+- Traducción.
+- SEO.
+- CTA.
+- Estado de verificación.
+
+No limitar el informe a indicar que todo funciona.
+
+Diferenciar entre funcionalidades implementadas y
+funcionalidades efectivamente verificadas.
+
+========================================================
+18. RESULTADO ESPERADO
+========================================================
+
+Quiero que Vértice Web Studio se convierta en una plataforma
+comercial tecnológica completa, donde cada solución disponga
+de un espacio propio para explicar su funcionamiento, mostrar
+su potencial y generar consultas comerciales.
+
+La página principal debe permitir descubrir todos los
+servicios fácilmente, sin abrumar al visitante.
+
+Cada página individual debe ser suficientemente profesional
+y completa como para enviar su enlace directamente a un
+potencial cliente interesado en contratar ese servicio.
+
+Comenzá ahora con la inspección y ejecución completa de
+esta fase.

@@ -1,8 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Language, Theme } from '../types';
 import { translate, TranslationKey } from '../i18n/translations';
-import { siteConfig } from '../config/siteConfig';
-import { applySeoToDocument, buildSeoMetadata } from '../utils/seo';
+import { detectLanguageFromPathname } from '../utils/router';
 
 interface AppContextValue {
   lang: Language;
@@ -20,13 +19,14 @@ const THEME_STORAGE_KEY = 'vertice-theme';
 
 function readInitialLanguage(): Language {
   if (typeof window === 'undefined') return 'es';
+  const fromPath = detectLanguageFromPathname(window.location.pathname);
+  if (fromPath) return fromPath;
   try {
     const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
     if (saved === 'en' || saved === 'es') return saved;
   } catch {
     // Fallback to Spanish default
   }
-  // Español es el idioma principal por defecto siempre que el usuario no haya elegido inglés.
   return 'es';
 }
 
@@ -75,11 +75,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       root.classList.remove('dark');
     }
   }, [theme]);
-
-  useEffect(() => {
-    const seo = buildSeoMetadata(lang, siteConfig);
-    applySeoToDocument(seo);
-  }, [lang]);
 
   const t = (key: TranslationKey) => translate(lang, key);
 

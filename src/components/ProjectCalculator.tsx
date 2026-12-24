@@ -25,6 +25,7 @@ import {
   calculateQuoteBreakdown,
   DEFAULT_QUOTE_CONFIG,
   isDefaultQuoteConfig,
+  parseQuoteFromSearch,
   reconcileExpandedPreview,
   resolveInitialQuote,
   sanitizeAddonsForTier,
@@ -35,11 +36,15 @@ import { AccordionPreviewPanel } from './AccordionPreviewPanel';
 import { Reveal } from './Reveal';
 
 interface ProjectCalculatorProps {
+  urlSearch?: string;
+  hideHeaderTitle?: boolean;
   onApplyEstimate: (budgetString: string, details: string) => void;
   onRequestCustomDiagnosis: () => void;
 }
 
 export const ProjectCalculator: React.FC<ProjectCalculatorProps> = ({
+  urlSearch,
+  hideHeaderTitle = false,
   onApplyEstimate,
   onRequestCustomDiagnosis,
 }) => {
@@ -47,7 +52,7 @@ export const ProjectCalculator: React.FC<ProjectCalculatorProps> = ({
 
   const initial = useRef(
     typeof window !== 'undefined'
-      ? resolveInitialQuote(window.location.search, window.localStorage)
+      ? resolveInitialQuote(urlSearch ?? window.location.search, window.localStorage)
       : { config: DEFAULT_QUOTE_CONFIG, source: 'default' as const }
   ).current;
 
@@ -58,6 +63,17 @@ export const ProjectCalculator: React.FC<ProjectCalculatorProps> = ({
     initial.source === 'url'
   );
   const [expandedPreviewId, setExpandedPreviewId] = useState<CalculatorPreviewKey | null>(null);
+
+  // Sync automatically if user navigates between ?tier=basic, ?tier=multipage, ?tier=ecommerce
+  useEffect(() => {
+    if (!urlSearch) return;
+    const fromUrl = parseQuoteFromSearch(urlSearch);
+    if (!fromUrl) return;
+    setSelectedTier(fromUrl.tier);
+    setSelectedAddons(fromUrl.addons);
+    setIsExpress(fromUrl.isExpress);
+    setLoadedFromSharedLink(true);
+  }, [urlSearch]);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState<boolean>(false);
   const [isSmUp, setIsSmUp] = useState<boolean>(() =>
@@ -438,18 +454,24 @@ export const ProjectCalculator: React.FC<ProjectCalculatorProps> = ({
     <section
       id="cotizador"
       ref={sectionRef}
-      className="py-20 md:py-28 bg-[#f3f2ee]/65 dark:bg-[#0c0c10] border-b border-zinc-200/80 dark:border-white/[0.07]"
+      className={`${
+        hideHeaderTitle ? 'py-12 md:py-16' : 'py-20 md:py-28'
+      } bg-[#f3f2ee]/65 dark:bg-[#0c0c10] border-b border-zinc-200/80 dark:border-white/[0.07]`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <Reveal className="max-w-3xl mb-10">
-          <p className="text-xs font-mono text-[#9a6f26] dark:text-[#d4af6a] mb-3">
-            {t('calc_kicker')}
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 dark:text-zinc-50 tracking-tight [text-wrap:balance]">
-            {t('calc_headline')}
-          </h2>
-          <p className="mt-3 text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+          {!hideHeaderTitle && (
+            <>
+              <p className="text-xs font-mono text-[#9a6f26] dark:text-[#d4af6a] mb-3">
+                {t('calc_kicker')}
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 dark:text-zinc-50 tracking-tight [text-wrap:balance]">
+                {t('calc_headline')}
+              </h2>
+            </>
+          )}
+          <p className={`${hideHeaderTitle ? '' : 'mt-3'} text-base text-zinc-600 dark:text-zinc-300 leading-relaxed`}>
             {t('calc_subhead')}
           </p>
 

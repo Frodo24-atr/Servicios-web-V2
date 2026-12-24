@@ -3,6 +3,8 @@ import { ArrowRight, ArrowUpRight, Layers, Workflow, Globe, Cpu } from 'lucide-r
 import { AnimatePresence, motion } from 'motion/react';
 import { useApp } from '../context/ThemeLanguageContext';
 import { Language, ServiceAreaId } from '../types';
+import { getCategoryPath } from '../data/solutions/index';
+import { AppLink } from './AppLink';
 
 interface HeroProps {
   onSelectArea: (area: ServiceAreaId) => void;
@@ -701,14 +703,22 @@ export const Hero: React.FC<HeroProps> = ({ onSelectArea, onOpenContact }) => {
                     ))}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onSelectArea(current.id)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#e5c787] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af6a] rounded-sm"
-                  >
-                    <span>{t('hero_canvas_cta')}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
+                  <div className="flex items-center gap-4 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => onSelectArea(current.id)}
+                      className="text-xs font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af6a] rounded-sm"
+                    >
+                      {lang === 'en' ? 'Explore below' : 'Explorar aquí'}
+                    </button>
+                    <AppLink
+                      href={getCategoryPath(current.id, lang)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#e5c787] hover:text-white transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af6a] rounded-sm"
+                    >
+                      <span>{t('hero_canvas_cta')}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </AppLink>
+                  </div>
                 </div>
               </div>
             </div>
